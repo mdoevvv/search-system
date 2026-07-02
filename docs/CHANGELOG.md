@@ -10,6 +10,24 @@ before overwriting — everything else is safe to blindly copy over.
 
 ---
 
+## 2026-07-03 — Phase 1, Milestone 1.4: Pre-commit + CI
+
+**Added**
+- `.pre-commit-config.yaml`
+- `.github/workflows/ci.yml`
+
+**Modified**
+- `pyproject.toml` — added Ruff/mypy dev dependencies and tool config
+- `tests/test_config.py` — removed unnecessary `type: ignore` comments, added proper `pytest.MonkeyPatch` type hint
+- `tests/test_logging.py` — removed unused `import logging`, removed unnecessary `type: ignore` comments, added proper `pytest.CaptureFixture[str]` type hints
+- `docs/roadmap.md` — Phase 1 fully checked off except Milestone 1.5
+- `docs/engineering-journal.md` — new entry
+
+**Removed**
+- none
+
+---
+
 ## 2026-07-03 — Process: Added this changelog
 
 **Added**

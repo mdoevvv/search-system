@@ -5,6 +5,53 @@ at the top.
 
 ---
 
+## 2026-07-03 — Phase 1, Milestone 1.4: Pre-commit + CI
+
+**Completed:**
+- `pyproject.toml`: Ruff lint/format config, mypy config (moderate strictness
+  — `disallow_untyped_defs` + `check_untyped_defs`, not full `strict = true`)
+- `.pre-commit-config.yaml`: generic hygiene hooks + Ruff + mypy
+- `.github/workflows/ci.yml`: lint → format-check → mypy → pytest, on every
+  push/PR to `main`
+- Ran Ruff and mypy against the *existing* codebase and fixed what they
+  found: an unused import, and unnecessary `# type: ignore` comments that
+  turned out to be dead weight once `warn_unused_ignores` was enabled —
+  replaced with proper `pytest.MonkeyPatch` / `pytest.CaptureFixture[str]`
+  type hints instead of suppressing the check
+- **Actually ran `pre-commit run --all-files` end-to-end** (not just
+  validated YAML) and fixed two real bugs it surfaced:
+  1. The mypy hook had `pass_filenames: false` but no target paths, so it
+     had nothing to check — fixed by passing `app tests` explicitly
+  2. The mypy hook runs in its own isolated environment; it only sees
+     packages listed in `additional_dependencies`, which was missing
+     `pytest` and `structlog` — fixed by adding them
+
+**Key decisions:**
+- Mypy strictness set to moderate, not full `strict = true` — full strict
+  mode will fight hard against third-party libraries without complete type
+  stubs that we'll add in later phases (`qdrant-client`, `bm25s`); better to
+  hit that friction deliberately later than block this milestone on
+  dependencies that don't exist yet
+- Both pre-commit *and* CI configured (defense in depth) — pre-commit can be
+  bypassed with `--no-verify`, so CI is the actual non-negotiable gate
+
+**Technical debt incurred:** none — and two configuration bugs were caught
+and fixed before being shipped, rather than after.
+
+**Production checklist for this milestone:**
+- ✅ All 7 tests still passing after cleanup
+- ✅ Ruff, ruff-format, and mypy all clean across the whole codebase
+- ✅ CI workflow present (not yet run on a real GitHub remote — that
+  happens naturally once you push this to a repo)
+- ⬜ Branch protection requiring CI to pass before merge — worth doing once
+  this is on GitHub, noted as a follow-up, not blocking
+
+**Next milestone:** 1.5 — the actual FastAPI app: healthcheck endpoint
+proving Postgres/Qdrant/Redis/Ollama are all reachable. This is the last
+milestone in Phase 1.
+
+---
+
 ## 2026-07-03 — Phase 1, Milestone 1.3: Logging Setup
 
 **Completed:**

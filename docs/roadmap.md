@@ -15,7 +15,7 @@ Status legend: ✅ Complete · 🔄 In Progress · ⬜ Not Started
 - ✅ Config management (`pydantic-settings`, `.env`) — 3 tests passing
 - ✅ `docker-compose.yml`: Qdrant, Postgres, Redis, Ollama (+ Makefile)
 - ✅ Logging setup (`structlog`, env-aware JSON/console rendering) — 4 tests passing
-- ⬜ Pre-commit (Ruff, mypy), GitHub Actions skeleton (lint + test job)
+- ✅ Pre-commit (Ruff, mypy) + GitHub Actions CI skeleton — verified end-to-end
 - ⬜ Healthcheck endpoint proving all services are reachable
 
 ## Phase 2 — Document Ingestion Pipeline ⬜

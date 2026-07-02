@@ -5,12 +5,14 @@ pattern: config must be independently testable without any live
 infrastructure (no Postgres, Qdrant, or Ollama required to run these).
 """
 
+import pytest
+
 from app.core.config import Settings, get_settings
 
 
 def test_settings_load_with_defaults() -> None:
     """Settings should load successfully using defaults when no .env is present."""
-    settings = Settings(_env_file=None)  # type: ignore[call-arg]
+    settings = Settings(_env_file=None)
 
     assert settings.environment == "local"
     assert settings.qdrant_url.startswith("http")
@@ -23,9 +25,9 @@ def test_get_settings_is_cached() -> None:
     assert get_settings() is get_settings()
 
 
-def test_settings_override_via_env(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+def test_settings_override_via_env(monkeypatch: pytest.MonkeyPatch) -> None:
     """Environment variables should override defaults."""
     monkeypatch.setenv("LLM_MODEL", "llama3.1:8b-instruct")
-    settings = Settings(_env_file=None)  # type: ignore[call-arg]
+    settings = Settings(_env_file=None)
 
     assert settings.llm_model == "llama3.1:8b-instruct"

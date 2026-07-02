@@ -6,25 +6,26 @@ machine-parseable JSON — not just that no exception was raised.
 """
 
 import json
-import logging
+
+import pytest
 
 from app.core.config import Settings
 from app.core.logging import configure_logging, get_logger
 
 
 def test_configure_logging_local_mode_does_not_raise() -> None:
-    settings = Settings(_env_file=None, environment="local")  # type: ignore[call-arg]
+    settings = Settings(_env_file=None, environment="local")
     configure_logging(settings)
 
 
 def test_configure_logging_production_mode_does_not_raise() -> None:
-    settings = Settings(_env_file=None, environment="production")  # type: ignore[call-arg]
+    settings = Settings(_env_file=None, environment="production")
     configure_logging(settings)
 
 
-def test_production_logs_are_valid_json(capsys) -> None:  # type: ignore[no-untyped-def]
+def test_production_logs_are_valid_json(capsys: pytest.CaptureFixture[str]) -> None:
     """In production mode, a log line must be parseable as JSON with expected fields."""
-    settings = Settings(_env_file=None, environment="production", log_level="INFO")  # type: ignore[call-arg]
+    settings = Settings(_env_file=None, environment="production", log_level="INFO")
     configure_logging(settings)
 
     log = get_logger("test.logger")
@@ -40,9 +41,9 @@ def test_production_logs_are_valid_json(capsys) -> None:  # type: ignore[no-unty
     assert payload["level"] == "info"
 
 
-def test_log_level_filters_debug_when_set_to_info(capsys) -> None:  # type: ignore[no-untyped-def]
+def test_log_level_filters_debug_when_set_to_info(capsys: pytest.CaptureFixture[str]) -> None:
     """DEBUG-level logs should be suppressed when log_level is INFO."""
-    settings = Settings(_env_file=None, environment="production", log_level="INFO")  # type: ignore[call-arg]
+    settings = Settings(_env_file=None, environment="production", log_level="INFO")
     configure_logging(settings)
 
     log = get_logger("test.logger")
